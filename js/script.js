@@ -570,9 +570,30 @@ function initPdfDownload() {
       const response = await fetch("/api/pdf");
 
       if (!response.ok) {
-        const result = await response.json().catch(() => null);
-        throw new Error(result?.message || "PDF gagal dibuat.");
-      }
+      const rawResponse = await response.text();
+
+      let result = null;
+
+    try {
+      result = JSON.parse(rawResponse);
+      } catch {
+      console.error("Respons mentah API PDF:", rawResponse);
+    }
+
+  console.error("PDF API error:", {
+    status: response.status,
+    statusText: response.statusText,
+    result,
+    rawResponse,
+  });
+
+  throw new Error(
+    result?.error ||
+    result?.message ||
+    rawResponse ||
+    `PDF gagal dibuat. Status ${response.status}`
+  );
+}
 
       const pdfBlob = await response.blob();
       const downloadUrl = URL.createObjectURL(pdfBlob);
