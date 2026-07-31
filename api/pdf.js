@@ -1,16 +1,23 @@
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 
-export const config = {
-  runtime: "nodejs",
-  maxDuration: 60,
-};
+export const maxDuration = 60;
 
 export default async function handler(request, response) {
   let browser;
 
   try {
-    const protocol = request.headers["x-forwarded-proto"] || "https";
+    if (request.method !== "GET") {
+      return response.status(405).json({
+        message: "Metode request tidak didukung.",
+      });
+    }
+
+    const protocolHeader = request.headers["x-forwarded-proto"];
+    const protocol = Array.isArray(protocolHeader)
+      ? protocolHeader[0]
+      : protocolHeader || "https";
+
     const host = request.headers.host;
 
     if (!host) {
@@ -21,50 +28,79 @@ export default async function handler(request, response) {
 
     const websiteUrl = `${protocol}://${host}/?pdf=true`;
 
+    console.log("Membuka halaman:", websiteUrl);
+
+    const executablePath = await chromium.executablePath();
+
+    console.log("Chromium path:", executablePath);
+
     browser = await puppeteer.launch({
       args: chromium.args,
+      executablePath,
+      headless: true,
       defaultViewport: {
         width: 1440,
         height: 900,
         deviceScaleFactor: 1,
       },
-      executablePath: await chromium.executablePath(),
-      headless: chromium.headless,
     });
 
     const page = await browser.newPage();
 
+    page.on("console", (message) => {
+      console.log("PAGE LOG:", message.text());
+    });
+
+    page.on("pageerror", (error) => {
+      console.error("PAGE ERROR:", error);
+    });
+
     await page.goto(websiteUrl, {
-      waitUntil: "networkidle0",
+      waitUntil: "networkidle2",
       timeout: 45000,
     });
 
     await page.emulateMediaType("screen");
 
-    await page.waitForFunction(
-      () => document.fonts?.status === "loaded",
-      { timeout: 10000 }
-    ).catch(() => {});
-
     await page.evaluate(async () => {
       document.body.classList.remove("is-locked");
       document.body.classList.add("pdf-mode");
 
-      const loadingScreen = document.querySelector("#loading-screen");
-      const opening = document.querySelector("#opening");
+      const selectorsToHide = [
+        "#loading-screen",
+        "#opening",
+        ".loading-screen",
+        ".opening",
+        ".navbar",
+        ".journey-nav",
+        ".music-control",
+        "#falling-petals",
+        "#sparkle-canvas",
+        "#download-pdf-btn",
+        "#replay-btn",
+      ];
 
-      loadingScreen?.classList.add("is-hidden");
-      opening?.classList.add("is-hidden");
+      selectorsToHide.forEach((selector) => {
+        document.querySelectorAll(selector).forEach((element) => {
+          element.style.display = "none";
+        });
+      });
 
-      document
-        .querySelectorAll("[data-anim]")
-        .forEach((element) => element.classList.add("is-visible"));
+      document.querySelectorAll("[data-anim]").forEach((element) => {
+        element.classList.add("is-visible");
+        element.style.opacity = "1";
+        element.style.transform = "none";
+      });
 
-      const images = Array.from(document.images);
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
 
       await Promise.all(
-        images.map((image) => {
-          if (image.complete) return Promise.resolve();
+        Array.from(document.images).map((image) => {
+          if (image.complete) {
+            return Promise.resolve();
+          }
 
           return new Promise((resolve) => {
             image.addEventListener("load", resolve, { once: true });
@@ -91,17 +127,25 @@ export default async function handler(request, response) {
       "Content-Disposition",
       'attachment; filename="bloom-birthday.pdf"'
     );
+    response.setHeader("Content-Length", pdf.byteLength);
 
-    return response.status(200).send(pdf);
+    return response.status(200).send(Buffer.from(pdf));
   } catch (error) {
-    console.error("Gagal membuat PDF:", error);
+    console.error("PDF ERROR:", error);
 
     return response.status(500).json({
-      message: "PDF gagal dibuat. Silakan coba kembali.",
+      message: "PDF gagal dibuat.",
+      error: error instanceof Error ? error.message : String(error),
+      stack:
+        process.env.NODE_ENV === "development"
+          ? error?.stack
+          : undefined,
     });
   } finally {
     if (browser) {
-      await browser.close();
+      await browser.close().catch((error) => {
+        console.error("Gagal menutup browser:", error);
+      });
     }
   }
 }

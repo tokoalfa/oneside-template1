@@ -1,7 +1,7 @@
 {
   "name": "bloom",
   "version": "1.0.0",
-  "description": "<<<<<<< HEAD\r # 🌸 Bloom — Kertas & Kenangan, Vol. 02",
+  "description": "Bloom — Kertas & Kenangan, Vol. 02",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -11,8 +11,11 @@
     "url": "git@github-tokoalfa:tokoalfa/oneside-template1.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "TokoAlfa",
   "license": "ISC",
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@sparticuz/chromium": "^147.0.0",
     "puppeteer-core": "^25.4.0"
