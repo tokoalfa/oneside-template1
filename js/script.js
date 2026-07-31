@@ -553,6 +553,58 @@ function initHeroParallax() {
   updateParallax();
 }
 
+function initPdfDownload() {
+  const button = $("#download-pdf-btn");
+  const label = $("#download-pdf-label");
+
+  if (!button || !label) return;
+
+  button.addEventListener("click", async () => {
+    const originalLabel = label.textContent;
+
+    button.disabled = true;
+    button.classList.add("is-loading");
+    label.textContent = "Sedang merangkai PDF...";
+
+    try {
+      const response = await fetch("/api/pdf");
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        throw new Error(result?.message || "PDF gagal dibuat.");
+      }
+
+      const pdfBlob = await response.blob();
+      const downloadUrl = URL.createObjectURL(pdfBlob);
+
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = "bloom-birthday.pdf";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(downloadUrl);
+      label.textContent = "PDF berhasil disimpan";
+
+      setTimeout(() => {
+        label.textContent = originalLabel;
+      }, 2000);
+    } catch (error) {
+      console.error(error);
+      label.textContent = "Gagal membuat PDF";
+
+      setTimeout(() => {
+        label.textContent = originalLabel;
+      }, 2500);
+    } finally {
+      button.disabled = false;
+      button.classList.remove("is-loading");
+    }
+  });
+}
+
 /* ============================================================
    12. INIT
    ============================================================ */
@@ -579,6 +631,7 @@ function init() {
   initSparkleCanvas();
   initFallingPetals();
   initHeroParallax();
+  initPdfDownload();
 }
 
 document.addEventListener("DOMContentLoaded", init);

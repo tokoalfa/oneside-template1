@@ -689,3 +689,57 @@ a:focus-visible, button:focus-visible {
     opacity: 0;
   }
 }
+#download-pdf-btn {
+  margin-top: 14px;
+}
+
+#download-pdf-btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+#download-pdf-btn.is-loading span:first-child {
+  display: inline-block;
+  animation: spinSlow 1.2s linear infinite;
+}
+
+/* Tampilan khusus ketika halaman dicetak Puppeteer */
+body.pdf-mode {
+  overflow: visible !important;
+  background-attachment: scroll;
+}
+
+body.pdf-mode .loading-screen,
+body.pdf-mode .opening,
+body.pdf-mode .navbar,
+body.pdf-mode .journey-nav,
+body.pdf-mode .music-control,
+body.pdf-mode .falling-petals,
+body.pdf-mode #sparkle-canvas,
+body.pdf-mode #download-pdf-btn,
+body.pdf-mode #replay-btn,
+body.pdf-mode .scroll-indicator {
+  display: none !important;
+}
+
+body.pdf-mode [data-anim] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body.pdf-mode section {
+  break-inside: avoid;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
