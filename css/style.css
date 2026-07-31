@@ -703,10 +703,15 @@ a:focus-visible, button:focus-visible {
   animation: spinSlow 1.2s linear infinite;
 }
 
-/* Tampilan khusus ketika halaman dicetak Puppeteer */
+
+/* =========================================================
+   PDF MODE
+   ========================================================= */
+
 body.pdf-mode {
   overflow: visible !important;
-  background-attachment: scroll;
+  height: auto !important;
+  background-attachment: scroll !important;
 }
 
 body.pdf-mode .loading-screen,
@@ -714,7 +719,9 @@ body.pdf-mode .opening,
 body.pdf-mode .navbar,
 body.pdf-mode .journey-nav,
 body.pdf-mode .music-control,
+body.pdf-mode #music-control,
 body.pdf-mode .falling-petals,
+body.pdf-mode #falling-petals,
 body.pdf-mode #sparkle-canvas,
 body.pdf-mode #download-pdf-btn,
 body.pdf-mode #replay-btn,
@@ -722,24 +729,37 @@ body.pdf-mode .scroll-indicator {
   display: none !important;
 }
 
-body.pdf-mode [data-anim] {
+body.pdf-mode [data-anim],
+body.pdf-mode section,
+body.pdf-mode .specimen,
+body.pdf-mode [data-sway] {
   opacity: 1 !important;
+  visibility: visible !important;
   transform: none !important;
   transition: none !important;
+  animation: none !important;
 }
 
-body.pdf-mode section {
-  break-inside: avoid;
-}
-
-@page {
-  size: A4;
-  margin: 0;
+body.pdf-mode img {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 @media print {
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
