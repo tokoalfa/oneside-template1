@@ -1,0 +1,691 @@
+/* ==========================================================================
+   KERTAS & KENANGAN — VOL. 02 "BLOOM" — STYLE.CSS
+   Konsep: floral journal / herbarium / spring diary.
+   Struktur file:
+   1. Reset & Design tokens
+   2. Tekstur & utilitas
+   3. Loading screen
+   4. Opening — jurnal bunga (signature moment)
+   5. Background decor (grain, sparkle, kelopak jatuh)
+   6. Navbar + stempel seri
+   7. Journey nav (ranting menjalar, desktop only)
+   8. Page eyebrow (label halaman)
+   9. Hero (taman bunga)
+   10. Leaf-edge divider (organik, bukan sobekan kertas)
+   11. Gallery (kartu spesimen herbarium)
+   12. Diary letter (halaman diary + ilustrasi botanical)
+   13. Countdown
+   14. Ending (senja kebun + quote)
+   15. Footer
+   16. Doodle & animasi sway
+   17. Keyframes
+   18. Responsive breakpoints
+   ========================================================================== */
+
+/* -------------------- 1. RESET & DESIGN TOKENS -------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palet "floral journal" — hijau sage, blush, lavender, butter yellow */
+  --paper: #fbf8f1;
+  --paper-deep: #f3efe2;
+  --linen: #eee7d6;
+  --sage: #a9be9a;
+  --sage-deep: #7c9370;
+  --forest: #3e5641;
+  --blush: #e8b4bc;
+  --blush-deep: #d98fa0;
+  --lavender: #c9a8c0;
+  --butter: #e8c468;
+  --ink: #4a3f35;
+  --ink-soft: #7c7264;
+  --white: #ffffff;
+  --ending-bg-1: #3e5641;
+  --ending-bg-2: #56445c;
+
+  --font-display: "Cormorant", "Georgia", serif;
+  --font-hand: "Dancing Script", cursive;
+  --font-body: "Nunito", "Segoe UI", sans-serif;
+
+  --radius-card: 6px;
+  --radius-soft: 20px;
+  --shadow-soft: 0 20px 42px -16px rgba(62, 86, 65, 0.32);
+  --shadow-tiny: 0 6px 16px -6px rgba(62, 86, 65, 0.3);
+  --ease-organic: cubic-bezier(0.25, 0.8, 0.4, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: linear-gradient(175deg, var(--paper) 0%, var(--paper-deep) 55%, var(--linen) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+body.is-locked { overflow: hidden; height: 100vh; }
+
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -------------------- 2. TEKSTUR & UTILITAS -------------------- */
+.bg-decor__paper {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.45; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  font-size: clamp(1.9rem, 5vw, 2.9rem);
+  text-align: center;
+  color: var(--forest);
+}
+.section-subtitle {
+  text-align: center; color: var(--ink-soft); font-size: 0.95rem; margin-top: 6px;
+}
+
+/* Reveal organik: sedikit rotasi + translasi, bukan translateY lurus seperti Vol.01 */
+[data-anim] {
+  opacity: 0;
+  transform: translateY(22px) rotate(-1.4deg);
+  transition: opacity 0.9s var(--ease-organic), transform 0.9s var(--ease-organic);
+}
+[data-anim="fade-down"] { transform: translateY(-16px) rotate(1.2deg); }
+[data-anim].is-visible { opacity: 1; transform: translateY(0) rotate(0deg); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* -------------------- 3. LOADING SCREEN -------------------- */
+.loading-screen {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: linear-gradient(160deg, var(--paper), var(--linen));
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-bloom {
+  width: 44px; height: 44px; color: var(--sage-deep);
+  animation: bloomSpin 2.2s ease-in-out infinite;
+}
+.loading-bloom svg { width: 100%; height: 100%; fill: currentColor; }
+.loading-text { font-family: var(--font-hand); font-size: 1.4rem; color: var(--sage-deep); }
+.loading-text .dots i { animation: blinkDots 1.4s infinite; font-style: normal; }
+.loading-text .dots i:nth-child(2) { animation-delay: 0.2s; }
+.loading-text .dots i:nth-child(3) { animation-delay: 0.4s; }
+
+/* -------------------- 4. OPENING — JURNAL BUNGA -------------------- */
+.opening {
+  position: fixed; inset: 0; z-index: 900;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  padding: 20px;
+  background: radial-gradient(circle at 30% 20%, #eef3e4 0%, var(--paper-deep) 45%, var(--linen) 100%);
+  transition: opacity 0.7s var(--ease-organic), transform 0.8s var(--ease-organic), visibility 0.7s;
+  overflow: hidden;
+}
+.opening.is-closing { opacity: 0; transform: scale(1.05); pointer-events: none; }
+.opening.is-hidden { visibility: hidden; }
+
+.opening__glow {
+  position: absolute; inset: -10%;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(232, 180, 188, 0.35), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(169, 190, 154, 0.4), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(201, 168, 192, 0.3), transparent 40%);
+  filter: blur(6px);
+  z-index: 0;
+}
+
+.opening__petal-shower { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.petal-shower__item {
+  position: absolute;
+  top: -8%;
+  width: 14px; height: 14px;
+  color: var(--blush);
+  animation-name: petalFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+.petal-shower__item svg { width: 100%; height: 100%; fill: currentColor; }
+
+.opening__kicker {
+  position: relative; z-index: 2;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--sage-deep);
+}
+
+/* Jurnal (buku) */
+.journal { position: relative; z-index: 2; width: min(70vw, 260px); aspect-ratio: 3/4; perspective: 1300px; }
+
+.journal__back {
+  position: absolute; inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  display: flex; align-items: center; justify-content: center;
+}
+.journal__back-flower { width: 70px; height: 70px; color: var(--blush); opacity: 0.7; }
+
+.journal__cover {
+  position: absolute; inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(155deg, var(--sage-deep), var(--forest));
+  box-shadow: var(--shadow-soft);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform 1.1s var(--ease-organic);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.journal__cover::before {
+  content: "";
+  position: absolute; inset: 10px;
+  border: 1.5px dashed rgba(251, 248, 241, 0.35);
+  border-radius: 2px 10px 10px 2px;
+  pointer-events: none;
+}
+.journal__wreath { width: 46px; height: 46px; color: rgba(251, 248, 241, 0.85); }
+.journal__cover-title {
+  font-family: var(--font-hand);
+  font-size: 2.4rem;
+  color: var(--paper);
+}
+.journal__cover-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 241, 0.7);
+}
+.journal__ribbon {
+  position: absolute;
+  top: -6px; right: 22%;
+  width: 20px; height: 64px;
+  background: linear-gradient(180deg, var(--blush-deep), var(--blush));
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+  box-shadow: var(--shadow-tiny);
+  transition: transform 0.6s var(--ease-organic), opacity 0.5s ease;
+}
+
+.journal.is-open .journal__cover { transform: rotateY(-150deg); }
+.journal.is-open .journal__ribbon { transform: translateY(-30px) rotate(-12deg); opacity: 0; }
+
+.opening__prompt {
+  position: relative; z-index: 2;
+  font-size: 0.85rem; letter-spacing: 0.05em; color: var(--ink-soft);
+  animation: promptFade 2s ease-in-out infinite;
+}
+.journal.is-open ~ .opening__prompt { opacity: 0; }
+
+.opening__skip {
+  position: relative; z-index: 2;
+  margin-top: 4px; font-size: 0.78rem; color: var(--ink-soft);
+  text-decoration: underline; text-underline-offset: 3px; opacity: 0.75;
+}
+.opening__skip:hover { opacity: 1; }
+
+/* -------------------- 5. BACKGROUND DECOR -------------------- */
+.bg-decor { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+#sparkle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.falling-petals { position: absolute; inset: 0; }
+.falling-petal {
+  position: absolute; top: -40px; opacity: 0.55;
+  animation-name: petalDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* -------------------- 6. NAVBAR -------------------- */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  backdrop-filter: blur(8px);
+  background: rgba(251, 248, 241, 0.62);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.navbar.is-scrolled { box-shadow: 0 4px 18px -8px rgba(62, 86, 65, 0.22); }
+.navbar__brand {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--forest);
+  text-decoration: none;
+}
+.navbar__right { display: flex; align-items: center; gap: 10px; }
+.navbar__stamp {
+  display: flex; align-items: center; gap: 4px;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--sage-deep);
+  border: 1.5px solid var(--sage);
+  border-radius: 999px;
+  padding: 6px 12px 6px 8px;
+  background: var(--white);
+  box-shadow: var(--shadow-tiny);
+}
+.navbar__stamp-icon { width: 16px; height: 16px; fill: var(--blush-deep); }
+.navbar__music {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--white); color: var(--sage-deep);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-tiny); font-size: 1.05rem;
+  transition: transform 0.25s var(--ease-organic);
+}
+.navbar__music:hover { transform: scale(1.08); }
+.navbar__music.is-playing .music-icon { animation: spinSlow 3.5s linear infinite; }
+
+/* -------------------- 7. JOURNEY NAV -------------------- */
+.journey-nav { display: none; }
+
+/* -------------------- 8. PAGE EYEBROW -------------------- */
+.page-eyebrow { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.page-eyebrow__num { font-family: var(--font-hand); font-size: 1.5rem; color: var(--blush-deep); }
+.page-eyebrow__label {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-soft);
+}
+.page-eyebrow--light .page-eyebrow__num { color: var(--blush); }
+.page-eyebrow--light .page-eyebrow__label { color: rgba(251, 248, 241, 0.75); }
+
+/* -------------------- 9. HERO (taman bunga) -------------------- */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 90px 20px 76px;
+  overflow: hidden;
+}
+
+.hero__field { position: absolute; bottom: 0; left: 0; right: 0; height: 90px; z-index: 0; }
+.hero__field-flower {
+  position: absolute; bottom: 6px;
+  width: 26px; height: 26px;
+  color: var(--blush);
+  animation: sway 4.5s ease-in-out infinite;
+}
+.hero__field-flower--1 { left: 8%; color: var(--blush); animation-delay: 0s; }
+.hero__field-flower--2 { left: 24%; color: var(--sage-deep); width: 20px; height: 20px; animation-delay: -1s; }
+.hero__field-flower--3 { left: 48%; color: var(--lavender); width: 30px; height: 30px; animation-delay: -2s; }
+.hero__field-flower--4 { left: 70%; color: var(--butter); width: 22px; height: 22px; animation-delay: -0.6s; }
+.hero__field-flower--5 { left: 88%; color: var(--blush-deep); animation-delay: -1.6s; }
+
+.hero__title {
+  position: relative; z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(2.4rem, 8.6vw, 4.6rem);
+  color: var(--forest);
+  line-height: 1.1;
+}
+.hero__title-accent { display: inline-block; margin-left: 6px; animation: sway 2.6s ease-in-out infinite; }
+
+.hero__receiver {
+  position: relative; z-index: 1;
+  font-family: var(--font-hand);
+  font-size: clamp(1.7rem, 5.2vw, 2.5rem);
+  color: var(--blush-deep);
+  margin-top: 4px;
+}
+.hero__subtitle { position: relative; z-index: 1; max-width: 440px; margin: 14px auto 0; color: var(--ink-soft); font-size: 1rem; }
+
+.btn {
+  position: relative; z-index: 1;
+  margin-top: 30px;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 30px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, var(--sage-deep), var(--forest));
+  color: var(--white);
+  font-weight: 600; font-size: 1rem;
+  box-shadow: 0 10px 26px -8px rgba(62, 86, 65, 0.5);
+  transition: transform 0.25s var(--ease-organic), box-shadow 0.25s ease;
+}
+.btn--glow { animation: glowPulse 2.8s ease-in-out infinite; }
+.btn:hover, .btn:focus-visible { transform: translateY(-3px) scale(1.03); }
+.btn:active { transform: translateY(0) scale(0.98); }
+
+.btn--outline {
+  background: transparent;
+  border: 1.5px solid var(--blush);
+  color: var(--paper);
+  box-shadow: none;
+  animation: none;
+}
+.btn--outline:hover { background: rgba(251, 248, 241, 0.1); }
+
+.scroll-indicator {
+  position: absolute; bottom: 66px; left: 50%; transform: translateX(-50%); z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink-soft);
+}
+.scroll-indicator__stem {
+  width: 2px; height: 20px;
+  background: linear-gradient(var(--sage-deep), transparent);
+  position: relative;
+  animation: stemGrow 1.8s ease-in-out infinite;
+}
+.scroll-indicator__label { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* -------------------- 10. LEAF-EDGE DIVIDER -------------------- */
+.leaf-edge { position: absolute; bottom: -1px; left: 0; width: 100%; height: 32px; fill: var(--paper-deep); }
+.gallery .leaf-edge { fill: var(--paper); }
+.letter .leaf-edge { fill: var(--paper-deep); }
+.countdown .leaf-edge { fill: var(--ending-bg-1); }
+.leaf-edge--alt { fill: var(--linen); }
+
+/* -------------------- 11. GALLERY (kartu spesimen herbarium) -------------------- */
+.gallery { position: relative; z-index: 1; padding: 70px 20px 90px; text-align: center; background: var(--paper-deep); }
+.gallery__doodle { top: 8%; left: 6%; color: var(--sage-deep); }
+
+.gallery__grid {
+  margin-top: 46px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 230px));
+  justify-content: center;
+  justify-items: center;
+  gap: 38px 24px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.specimen {
+  position: relative;
+  width: 100%; max-width: 210px;
+  background: var(--white);
+  padding: 14px 14px 40px;
+  clip-path: polygon(2% 0%, 98% 1%, 100% 30%, 99% 70%, 100% 100%, 3% 99%, 0% 65%, 1% 32%);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s var(--ease-organic), box-shadow 0.35s ease;
+  animation: sway 6s ease-in-out infinite;
+}
+.specimen:nth-child(3n+1) { transform: rotate(-3deg); }
+.specimen:nth-child(3n+2) { transform: rotate(2.5deg); animation-delay: -2s; }
+.specimen:nth-child(3n+3) { transform: rotate(-1.5deg); animation-delay: -4s; }
+.specimen:hover { transform: scale(1.06) rotate(0deg); box-shadow: 0 24px 48px -14px rgba(62, 86, 65, 0.38); z-index: 5; }
+
+.specimen__img-wrap {
+  overflow: hidden; aspect-ratio: 4/5; background: var(--linen);
+  border: 1px solid var(--sage);
+}
+.specimen__img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-organic); filter: saturate(0.94); }
+.specimen:hover .specimen__img { transform: scale(1.1); }
+
+.specimen__label { position: absolute; bottom: 8px; left: 8px; right: 8px; text-align: center; }
+.specimen__caption { font-family: var(--font-hand); font-size: 1.05rem; color: var(--forest); display: block; }
+.specimen__tag { font-size: 0.6rem; letter-spacing: 0.06em; color: var(--ink-soft); text-transform: uppercase; }
+.specimen__sticker { position: absolute; width: 22px; height: 22px; filter: drop-shadow(0 3px 4px rgba(62, 86, 65, 0.25)); }
+
+/* -------------------- 12. DIARY LETTER -------------------- */
+.letter { position: relative; z-index: 1; padding: 70px 20px 90px; background: var(--paper-deep); text-align: center; }
+
+.diary {
+  position: relative;
+  max-width: 620px;
+  margin: 46px auto 0;
+  text-align: left;
+  background: var(--white);
+  background-image: repeating-linear-gradient(var(--white) 0px, var(--white) 30px, rgba(169, 190, 154, 0.22) 31px);
+  border-radius: var(--radius-soft);
+  padding: 44px 34px 34px 56px;
+  box-shadow: var(--shadow-soft);
+  opacity: 0; transform: translateY(28px) rotate(0.8deg);
+  transition: opacity 1s var(--ease-organic), transform 1s var(--ease-organic);
+}
+.diary.is-visible { opacity: 1; transform: translateY(0) rotate(0.8deg); }
+
+.diary__vine {
+  position: absolute;
+  left: 8px; top: 20px; bottom: 20px;
+  width: 30px; height: calc(100% - 40px);
+  color: var(--sage-deep);
+  fill: var(--blush);
+  stroke: var(--sage-deep);
+}
+
+.diary__corner { position: absolute; top: -16px; right: 24px; width: 34px; height: 34px; color: var(--blush-deep); }
+
+.diary__greeting { font-family: var(--font-hand); font-size: 1.6rem; color: var(--forest); margin-bottom: 12px; }
+.diary__body { font-size: 1rem; color: var(--ink); white-space: pre-line; }
+.diary__body p { margin-bottom: 12px; }
+.diary__signature { margin-top: 18px; text-align: right; font-family: var(--font-hand); font-size: 1.4rem; color: var(--blush-deep); }
+
+/* -------------------- 13. COUNTDOWN -------------------- */
+.countdown { position: relative; z-index: 1; padding: 70px 20px 100px; text-align: center; background: var(--linen); }
+
+.countdown__grid {
+  margin-top: 42px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  max-width: 460px; margin-left: auto; margin-right: auto;
+}
+.countdown__unit {
+  position: relative;
+  background: var(--white); border-radius: var(--radius-soft);
+  padding: 18px 5px 14px; box-shadow: var(--shadow-tiny);
+}
+.countdown__icon { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; color: var(--sage-deep); }
+.countdown__value { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 6vw, 2.3rem); color: var(--forest); }
+.countdown__label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.countdown__done { margin-top: 24px; font-family: var(--font-hand); font-size: 1.6rem; color: var(--forest); }
+
+/* -------------------- 14. ENDING -------------------- */
+.ending {
+  position: relative; z-index: 1;
+  padding: 90px 24px 100px;
+  text-align: center;
+  background: linear-gradient(165deg, var(--ending-bg-1), var(--ending-bg-2));
+  color: var(--paper);
+  overflow: hidden;
+}
+.ending__doodle-1 { top: 12%; left: 10%; color: var(--blush); opacity: 0.75; }
+.ending__doodle-2 { bottom: 16%; right: 10%; color: var(--butter); opacity: 0.75; }
+
+.ending__quote {
+  max-width: 520px; margin: 28px auto 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 4.4vw, 1.9rem);
+  line-height: 1.55;
+  color: var(--paper);
+}
+
+/* -------------------- 15. FOOTER -------------------- */
+.footer {
+  position: relative; z-index: 1;
+  text-align: center; padding: 26px 20px 34px;
+  font-size: 0.88rem; color: var(--ink-soft);
+  background: var(--paper-deep);
+}
+.footer__heart { display: inline-block; animation: sway 2.4s ease-in-out infinite; }
+.footer__brand { margin-top: 6px; font-family: var(--font-hand); font-size: 1rem; color: var(--sage-deep); }
+
+/* -------------------- 16. DOODLE & SWAY -------------------- */
+.doodle { position: absolute; width: 30px; height: 30px; opacity: 0.75; }
+.doodle svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.doodle--sway svg, #doodle-flower5, #doodle-dots { fill: currentColor; }
+[data-sway] { animation: sway 5s ease-in-out infinite; transform-origin: bottom center; }
+
+.hero__doodle-1 { top: 18%; left: 8%; color: var(--sage-deep); }
+.hero__doodle-2 { top: 24%; right: 9%; color: var(--blush-deep); }
+.hero__doodle-3 { bottom: 32%; right: 14%; color: var(--butter); }
+
+/* -------------------- 17. KEYFRAMES -------------------- */
+@keyframes bloomSpin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(20deg) scale(1.08); }
+}
+@keyframes blinkDots { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 10px 26px -8px rgba(62, 86, 65, 0.5); }
+  50% { box-shadow: 0 12px 34px -6px rgba(62, 86, 65, 0.8); }
+}
+@keyframes stemGrow { 0%, 100% { transform: scaleY(0.7); opacity: 0.5; } 50% { transform: scaleY(1); opacity: 1; } }
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.55;
+  }
+
+  90% {
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translate3d(24px, 112vh, 0) rotate(140deg);
+    opacity: 0;
+  }
+}
+@keyframes petalFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.9; }
+  100% { transform: translate3d(0, 105vh, 0) rotate(260deg); opacity: 0; }
+}
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes promptFade { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* -------------------- 18. RESPONSIVE -------------------- */
+@media (min-width: 640px) {
+  .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .specimen { max-width: 230px; }
+  .journal { width: min(56vw, 300px); }
+}
+
+@media (min-width: 900px) {
+  .journey-nav {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 90;
+  }
+  .journey-nav::before {
+    content: "";
+    position: absolute; top: -20px; bottom: -20px; left: 50%;
+    width: 2px;
+    background: repeating-linear-gradient(var(--sage-deep) 0 3px, transparent 3px 9px);
+    opacity: 0.35;
+    transform: translateX(-50%);
+    z-index: -1;
+  }
+  .journey-nav__dot {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-hand); font-size: 0.9rem; color: var(--ink-soft);
+    text-decoration: none;
+    box-shadow: var(--shadow-tiny);
+    transition: transform 0.25s var(--ease-organic), background 0.25s ease, color 0.25s ease;
+  }
+  .journey-nav__dot:hover { transform: scale(1.15); }
+  .journey-nav__dot.is-active {
+    background: var(--sage-deep); color: var(--white); border-color: var(--sage-deep); transform: scale(1.2);
+  }
+}
+
+/* ubah jumlah gambar */
+@media (min-width: 1024px) {
+  .hero__title { font-size: clamp(3.1rem, 6vw, 5.2rem); }
+  .gallery__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px 24px; }
+  .diary { padding: 54px 54px 44px 68px; }
+  .countdown__grid { max-width: 540px; gap: 18px; }
+  .countdown__unit { padding: 24px 8px 16px; }
+  .ending__quote { font-size: 2rem; }
+}
+
+@media (max-width: 360px) {
+  .countdown__grid { gap: 6px; }
+  .countdown__unit { padding: 10px 3px 10px; }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .navbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .bg-decor__paper {
+    mix-blend-mode: normal;
+    opacity: 0.2;
+  }
+
+  .falling-petal {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  [data-sway],
+  .specimen {
+    backface-visibility: hidden;
+  }
+}
+#falling-petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -50px;
+  display: block;
+  opacity: 0;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translate3d(30px, 50vh, 0) rotate(180deg);
+    opacity: 0.65;
+  }
+
+  90% {
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translate3d(-20px, 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}

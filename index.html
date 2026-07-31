@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday Alfa</title>
+  <meta name="description" content="Jurnal bunga digital penuh kenangan, dibuat khusus untuk hari istimewamu." />
+  <meta name="theme-color" content="#EDF1E2" />
+
+  <!-- Google Fonts: Cormorant (display), Dancing Script (handwritten), Nunito (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,600&family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css?v=2">
+</head>
+<body>
+
+  <!-- ============================================================
+       SVG SPRITE — doodle botanical (bunga, daun, ranting, titik)
+       ============================================================ -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="doodle-flower5" viewBox="0 0 40 40">
+      <g>
+        <ellipse cx="20" cy="9" rx="6" ry="8" />
+        <ellipse cx="30.5" cy="15" rx="6" ry="8" transform="rotate(72 30.5 15)" />
+        <ellipse cx="26.7" cy="27.5" rx="6" ry="8" transform="rotate(144 26.7 27.5)" />
+        <ellipse cx="13.3" cy="27.5" rx="6" ry="8" transform="rotate(216 13.3 27.5)" />
+        <ellipse cx="9.5" cy="15" rx="6" ry="8" transform="rotate(288 9.5 15)" />
+        <circle cx="20" cy="20" r="4" class="doodle-flower__center" />
+      </g>
+    </symbol>
+    <symbol id="doodle-leaf" viewBox="0 0 40 40">
+      <path d="M6 34 C6 18 18 6 34 6 C34 22 22 34 6 34 Z" />
+      <path d="M8 32 L30 10" fill="none" stroke-width="1.6" />
+    </symbol>
+    <symbol id="doodle-sprig" viewBox="0 0 40 40">
+      <path d="M20 38 L20 6" fill="none" stroke-width="2" />
+      <path d="M20 12 C14 10 10 6 9 2" fill="none" stroke-width="1.8" />
+      <path d="M20 20 C26 18 30 14 31 10" fill="none" stroke-width="1.8" />
+      <path d="M20 28 C14 26 10 22 9 18" fill="none" stroke-width="1.8" />
+    </symbol>
+    <symbol id="doodle-dots" viewBox="0 0 40 40">
+      <circle cx="8" cy="10" r="2.4" /><circle cx="20" cy="6" r="2" /><circle cx="31" cy="13" r="2.6" />
+      <circle cx="12" cy="24" r="2.2" /><circle cx="26" cy="26" r="2" /><circle cx="20" cy="34" r="2.4" />
+    </symbol>
+    <symbol id="doodle-heart-vine" viewBox="0 0 40 40">
+      <path d="M20 32 C8 23 5 15 9 10 C12 5 19 6 20 13 C21 6 28 5 31 10 C35 15 32 23 20 32 Z" fill="none" stroke-width="2.2" />
+    </symbol>
+  </svg>
+
+  <!-- ============================================================
+       LOADING SCREEN
+       ============================================================ -->
+  <div id="loading-screen" class="loading-screen" aria-hidden="true">
+    <div class="loading-bloom">
+      <svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg>
+    </div>
+    <p class="loading-text">menata kelopak<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+  </div>
+
+  <!-- ============================================================
+       OPENING — jurnal bunga yang terbuka (signature moment Bloom)
+       ============================================================ -->
+  <section class="opening" id="opening" aria-label="Pembuka">
+    <div class="opening__glow" aria-hidden="true"></div>
+    <div class="opening__petal-shower" id="petal-shower" aria-hidden="true"></div>
+
+    <p class="opening__kicker" id="opening-kicker">sehelai halaman menanti untuk dibuka</p>
+
+    <button class="journal" id="journal" aria-label="Sentuh untuk membuka jurnal">
+      <span class="journal__back">
+        <svg class="journal__back-flower" viewBox="0 0 40 40" aria-hidden="true"><use href="#doodle-flower5"/></svg>
+      </span>
+      <span class="journal__cover">
+        <span class="journal__wreath" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><use href="#doodle-sprig"/></svg>
+        </span>
+        <span class="journal__cover-title" id="journal-cover-title">Bloom</span>
+        <span class="journal__cover-sub" id="journal-cover-sub">a floral journal</span>
+        <span class="journal__ribbon" aria-hidden="true"></span>
+      </span>
+    </button>
+
+    <p class="opening__prompt" id="opening-prompt">Sentuh untuk membuka jurnal</p>
+    <button class="opening__skip" id="opening-skip">Lewati animasi</button>
+  </section>
+
+  <!-- ============================================================
+       LAPISAN DEKORASI LATAR
+       ============================================================ -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-decor__paper"></div>
+    <canvas id="sparkle-canvas"></canvas>
+    <div class="falling-petals" id="falling-petals"></div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR + STEMPEL SERI
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="navbar__brand" id="navbar-brand">Kertas &amp; Kenangan</a>
+    <div class="navbar__right">
+      <span class="navbar__stamp" id="navbar-stamp">
+        <svg viewBox="0 0 40 40" class="navbar__stamp-icon" aria-hidden="true"><use href="#doodle-flower5"/></svg>
+        <span id="navbar-stamp-text">Vol. 02</span>
+      </span>
+      <button class="navbar__music" id="music-toggle" aria-label="Putar atau jeda musik" aria-pressed="false">
+        <span class="music-icon" id="music-icon">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigasi halaman gaya ranting menjalar — hanya layar lebar -->
+  <nav class="journey-nav" id="journey-nav" aria-label="Navigasi halaman">
+    <a href="#hero" class="journey-nav__dot" data-chapter="hero" aria-label="Halaman 01 Taman Pembuka"><span>01</span></a>
+    <a href="#gallery" class="journey-nav__dot" data-chapter="gallery" aria-label="Halaman 02 Koleksi Herbarium"><span>02</span></a>
+    <a href="#letter" class="journey-nav__dot" data-chapter="letter" aria-label="Halaman 03 Halaman Diary"><span>03</span></a>
+    <a href="#countdown" class="journey-nav__dot" data-chapter="countdown" aria-label="Halaman 04 Menanti Mekar"><span>04</span></a>
+    <a href="#ending" class="journey-nav__dot" data-chapter="ending" aria-label="Halaman 05 Penutup Jurnal"><span>05</span></a>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         HALAMAN 01 — HERO (taman bunga)
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <p class="page-eyebrow" data-anim="fade-down">
+        <span class="page-eyebrow__num" id="hero-page-num">Halaman 01</span>
+        <span class="page-eyebrow__label" id="hero-page-label">Taman Pembuka</span>
+      </p>
+
+      <span class="doodle doodle--sway hero__doodle-1" data-sway><svg viewBox="0 0 40 40"><use href="#doodle-leaf"/></svg></span>
+      <span class="doodle doodle--sway hero__doodle-2" data-sway><svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg></span>
+      <span class="doodle hero__doodle-3" data-sway><svg viewBox="0 0 40 40"><use href="#doodle-dots"/></svg></span>
+
+      <div class="hero__field" aria-hidden="true">
+        <span class="hero__field-flower hero__field-flower--1"><svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg></span>
+        <span class="hero__field-flower hero__field-flower--2"><svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg></span>
+        <span class="hero__field-flower hero__field-flower--3"><svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg></span>
+        <span class="hero__field-flower hero__field-flower--4"><svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg></span>
+        <span class="hero__field-flower hero__field-flower--5"><svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg></span>
+      </div>
+
+      <h1 class="hero__title" data-anim="fade-up">
+        <span id="hero-title">Happy Birthday</span>
+        <span class="hero__title-accent" id="hero-title-accent">🌸</span>
+      </h1>
+      <p class="hero__receiver" id="hero-receiver" data-anim="fade-up">Nama Penerima</p>
+      <p class="hero__subtitle" id="hero-subtitle" data-anim="fade-up">Kalimat singkat</p>
+
+      <button class="btn btn--glow" id="open-letter-btn" data-anim="fade-up">
+        <span class="btn__icon" aria-hidden="true">🌷</span>
+        <span id="hero-cta-label">Baca Suratnya</span>
+      </button>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-indicator__stem"></span>
+        <span class="scroll-indicator__label">gulir untuk lanjut</span>
+      </div>
+
+      <svg class="leaf-edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C60,10 120,50 180,30 C240,10 300,50 360,30 C420,10 480,50 540,30 C600,10 660,50 720,30 C780,10 840,50 900,30 C960,10 1020,50 1080,30 C1120,20 1160,35 1200,30 L1200,60 L0,60 Z" />
+      </svg>
+    </section>
+
+    <!-- ============================================================
+         HALAMAN 02 — GALLERY (koleksi herbarium)
+         ============================================================ -->
+    <section class="gallery" id="gallery">
+      <p class="page-eyebrow" data-anim="fade-down">
+        <span class="page-eyebrow__num" id="gallery-page-num">Halaman 02</span>
+        <span class="page-eyebrow__label" id="gallery-page-label">Koleksi Herbarium</span>
+      </p>
+      <h2 class="section-title" id="gallery-title" data-anim="fade-up">Kenangan yang Disimpan</h2>
+      <p class="section-subtitle" id="gallery-subtitle" data-anim="fade-up">setiap helai foto, seperti bunga yang diawetkan dengan hati-hati</p>
+
+      <span class="doodle doodle--sway gallery__doodle" data-sway><svg viewBox="0 0 40 40"><use href="#doodle-sprig"/></svg></span>
+
+      <div class="gallery__grid" id="gallery-grid">
+        <!-- Kartu spesimen digenerate otomatis dari config.gallery.photos -->
+      </div>
+
+      <svg class="leaf-edge leaf-edge--alt" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C60,50 120,10 180,30 C240,50 300,10 360,30 C420,50 480,10 540,30 C600,50 660,10 720,30 C780,50 840,10 900,30 C960,50 1020,10 1080,30 C1120,40 1160,25 1200,30 L1200,60 L0,60 Z" />
+      </svg>
+    </section>
+
+    <!-- ============================================================
+         HALAMAN 03 — LOVE LETTER (halaman diary)
+         ============================================================ -->
+    <section class="letter" id="letter">
+      <p class="page-eyebrow" data-anim="fade-down">
+        <span class="page-eyebrow__num" id="letter-page-num">Halaman 03</span>
+        <span class="page-eyebrow__label" id="letter-page-label">Halaman Diary</span>
+      </p>
+      <h2 class="section-title" id="letter-title" data-anim="fade-up">Untuk Kamu</h2>
+
+      <article class="diary" id="letter-card">
+        <svg class="diary__vine" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M30 0 C10 40 50 80 30 120 C10 160 50 200 30 240 C10 280 50 320 30 360 C20 380 30 390 30 400" fill="none" stroke-width="2" />
+          <use href="#doodle-leaf" x="6" y="30" width="26" height="26" />
+          <use href="#doodle-leaf" x="26" y="110" width="24" height="24" transform="scale(-1,1) translate(-76,0)" />
+          <use href="#doodle-flower5" x="4" y="190" width="28" height="28" />
+          <use href="#doodle-leaf" x="24" y="280" width="24" height="24" />
+        </svg>
+
+        <span class="diary__corner" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg></span>
+
+        <p class="diary__greeting" id="letter-greeting">Untuk kamu,</p>
+        <div class="diary__body" id="letter-body"></div>
+        <p class="diary__signature">&mdash; <span id="letter-signature">dengan sayang</span></p>
+      </article>
+
+      <svg class="leaf-edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C60,10 120,50 180,30 C240,10 300,50 360,30 C420,10 480,50 540,30 C600,10 660,50 720,30 C780,10 840,50 900,30 C960,10 1020,50 1080,30 C1120,20 1160,35 1200,30 L1200,60 L0,60 Z" />
+      </svg>
+    </section>
+
+    <!-- ============================================================
+         HALAMAN 04 — COUNTDOWN (menanti mekar)
+         ============================================================ -->
+    <section class="countdown" id="countdown">
+      <p class="page-eyebrow" data-anim="fade-down">
+        <span class="page-eyebrow__num" id="countdown-page-num">Halaman 04</span>
+        <span class="page-eyebrow__label" id="countdown-page-label">Menanti Mekar</span>
+      </p>
+      <h2 class="section-title" id="countdown-title" data-anim="fade-up">Menghitung Hari</h2>
+      <p class="section-subtitle" id="countdown-subtitle" data-anim="fade-up">seperti kuncup menanti waktu terbaiknya untuk mekar</p>
+
+      <div class="countdown__grid" id="countdown-grid" data-anim="fade-up">
+        <div class="countdown__unit">
+          <svg class="countdown__icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#doodle-leaf"/></svg>
+          <span class="countdown__value" id="cd-days">00</span>
+          <span class="countdown__label">Hari</span>
+        </div>
+        <div class="countdown__unit">
+          <svg class="countdown__icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#doodle-leaf"/></svg>
+          <span class="countdown__value" id="cd-hours">00</span>
+          <span class="countdown__label">Jam</span>
+        </div>
+        <div class="countdown__unit">
+          <svg class="countdown__icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#doodle-leaf"/></svg>
+          <span class="countdown__value" id="cd-minutes">00</span>
+          <span class="countdown__label">Menit</span>
+        </div>
+        <div class="countdown__unit">
+          <svg class="countdown__icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#doodle-leaf"/></svg>
+          <span class="countdown__value" id="cd-seconds">00</span>
+          <span class="countdown__label">Detik</span>
+        </div>
+      </div>
+      <p class="countdown__done" id="countdown-done" hidden></p>
+
+      <svg class="leaf-edge leaf-edge--alt" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C60,50 120,10 180,30 C240,50 300,10 360,30 C420,50 480,10 540,30 C600,50 660,10 720,30 C780,50 840,10 900,30 C960,50 1020,10 1080,30 C1120,40 1160,25 1200,30 L1200,60 L0,60 Z" />
+      </svg>
+    </section>
+
+    <!-- ============================================================
+         HALAMAN 05 — ENDING (quote + replay)
+         ============================================================ -->
+    <section class="ending" id="ending">
+      <p class="page-eyebrow page-eyebrow--light" data-anim="fade-down">
+        <span class="page-eyebrow__num" id="ending-page-num">Halaman 05</span>
+        <span class="page-eyebrow__label" id="ending-page-label">Penutup Jurnal</span>
+      </p>
+
+      <span class="doodle doodle--sway ending__doodle-1" data-sway><svg viewBox="0 0 40 40"><use href="#doodle-flower5"/></svg></span>
+      <span class="doodle doodle--sway ending__doodle-2" data-sway><svg viewBox="0 0 40 40"><use href="#doodle-heart-vine"/></svg></span>
+
+      <blockquote class="ending__quote" id="ending-quote" data-anim="fade-up"></blockquote>
+
+      <button class="btn btn--outline" id="replay-btn" data-anim="fade-up">
+        <span aria-hidden="true">↺</span>
+        <span id="replay-label">Baca Ulang dari Awal</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <p><span id="footer-text">Dirangkai dengan</span> <span class="footer__heart">🌿</span> <span id="footer-subtext">untuk seseorang yang istimewa</span></p>
+    <p class="footer__brand">
+      <span id="footer-brand-name">Kertas &amp; Kenangan</span> · <span id="footer-brand-volume">Vol. 02 — Bloom</span>
+    </p>
+  </footer>
+
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <script src="js/config.js"></script>
+  <script src="./js/script.js?v=2"></script>
+</body>
+</html>
