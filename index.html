@@ -101,18 +101,18 @@
   <!-- ============================================================
        NAVBAR + STEMPEL SERI
        ============================================================ -->
-  <header class="navbar" id="navbar">
-    <a href="#hero" class="navbar__brand" id="navbar-brand">Kertas &amp; Kenangan</a>
-    <div class="navbar__right">
-      <span class="navbar__stamp" id="navbar-stamp">
-        <svg viewBox="0 0 40 40" class="navbar__stamp-icon" aria-hidden="true"><use href="#doodle-flower5"/></svg>
-        <span id="navbar-stamp-text">Vol. 02</span>
-      </span>
-      <button class="navbar__music" id="music-toggle" aria-label="Putar atau jeda musik" aria-pressed="false">
-        <span class="music-icon" id="music-icon">♪</span>
-      </button>
-    </div>
-  </header>
+<header class="navbar" id="navbar">
+  <a href="#hero" class="navbar__brand" id="navbar-brand">Kertas &amp; Kenangan</a>
+
+  <div class="navbar__right">
+    <span class="navbar__stamp" id="navbar-stamp">
+      <svg viewBox="0 0 40 40" class="navbar__stamp-icon" aria-hidden="true">
+        <use href="#doodle-flower5"/>
+      </svg>
+      <span id="navbar-stamp-text">Vol. 02</span>
+    </span>
+  </div>
+</header>
 
   <!-- Navigasi halaman gaya ranting menjalar — hanya layar lebar -->
   <nav class="journey-nav" id="journey-nav" aria-label="Navigasi halaman">
@@ -279,10 +279,6 @@
         <span aria-hidden="true">↺</span>
         <span id="replay-label">Baca Ulang dari Awal</span>
       </button>
-      <button class="btn btn--outline" id="download-pdf-btn" data-anim="fade-up">
-       <span aria-hidden="true">↓</span>
-       <span id="download-pdf-label">Simpan sebagai PDF</span>
-      </button>
     </section>
 
   </main>
@@ -293,13 +289,52 @@
   <footer class="footer">
     <p><span id="footer-text">Dirangkai dengan</span> <span class="footer__heart">🌿</span> <span id="footer-subtext">untuk seseorang yang istimewa</span></p>
     <p class="footer__brand">
-      <span id="footer-brand-name">Kertas &amp; Kenangan</span> · <span id="footer-brand-volume">Vol. 02 — Bloom</span>
+      <span id="footer-brand-name">Ucapan Spesial</span> · <span id="footer-brand-volume">Untuk Hari Yang Spesial</span>
     </p>
   </footer>
 
-  <audio id="bg-music" loop preload="none"></audio>
+<audio id="bg-music" loop preload="none"></audio>
 
-  <script src="js/config.js"></script>
-  <script src="./js/script.js?v=2"></script>
+<!-- Floating Controls -->
+<div class="floating-controls">
+
+  <button
+      class="floating-control"
+      id="music-toggle"
+      aria-label="Musik"
+      aria-pressed="false">
+
+      <span class="music-icon" id="music-icon">♪</span>
+
+  </button>
+
+  <button
+      class="floating-control"
+      id="download-pdf-btn"
+      aria-label="Download PDF"
+      title="Download PDF">
+
+      <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M12 3v12"/>
+          <path d="M7 10l5 5 5-5"/>
+          <path d="M5 21h14"/>
+
+      </svg>
+
+  </button>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="./js/script.js?v=2"></script>
 </body>
 </html>

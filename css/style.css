@@ -689,8 +689,8 @@ a:focus-visible, button:focus-visible {
     opacity: 0;
   }
 }
-#download-pdf-btn {
-  margin-top: 14px;
+#download-pdf-btn{
+    font-size:18px;
 }
 
 #download-pdf-btn:disabled {
@@ -761,5 +761,96 @@ body.pdf-mode img {
   section {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+}
+/* =========================================================
+   FLOATING CONTROLS
+   ========================================================= */
+
+.floating-controls {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 120;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.floating-control {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(169, 190, 154, 0.7);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--sage-deep);
+
+  box-shadow: var(--shadow-tiny);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s var(--ease-organic),
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.floating-control:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: var(--sage-deep);
+  color: var(--white);
+  box-shadow: 0 10px 22px -8px rgba(62, 86, 65, 0.5);
+}
+
+.floating-control:active {
+  transform: scale(0.94);
+}
+
+.floating-control svg {
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#music-toggle.is-playing .music-icon {
+  animation: spinSlow 3.5s linear infinite;
+}
+
+#download-pdf-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+#download-pdf-btn.is-loading svg {
+  animation: spinSlow 1.2s linear infinite;
+}
+
+@media (max-width: 480px) {
+  .floating-controls {
+    right: 14px;
+    bottom: 16px;
+    gap: 8px;
+  }
+
+  .floating-control {
+    width: 42px;
+    height: 42px;
   }
 }
