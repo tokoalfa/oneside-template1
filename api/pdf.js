@@ -1,5 +1,5 @@
 import puppeteer from "puppeteer-core";
-import chromium from "@sparticuz/chromium-min";
+import chromium from "@sparticuz/chromium";
 
 export const maxDuration = 60;
 
@@ -7,15 +7,11 @@ export default async function handler(request, response) {
   let browser;
 
   try {
-    console.log("1. Function dimulai");
+    console.log("Function PDF dimulai");
 
-    const chromiumPackUrl =
-      "https://github.com/Sparticuz/chromium/releases/download/v147.0.0/chromium-v147.0.0-pack.tar";
+    const executablePath = await chromium.executablePath();
 
-    const executablePath =
-      await chromium.executablePath(chromiumPackUrl);
-
-    console.log("2. Chromium path:", executablePath);
+    console.log("Chromium path:", executablePath);
 
     browser = await puppeteer.launch({
       args: chromium.args,
@@ -23,16 +19,25 @@ export default async function handler(request, response) {
       headless: true,
     });
 
-    console.log("3. Browser berhasil dibuka");
+    console.log("Browser berhasil dijalankan");
 
     const page = await browser.newPage();
 
     await page.setContent(`
       <!doctype html>
-      <html>
+      <html lang="id">
+        <head>
+          <meta charset="UTF-8">
+          <style>
+            body {
+              font-family: Arial, sans-serif;
+              padding: 40px;
+            }
+          </style>
+        </head>
         <body>
           <h1>PDF TokoAlfa berhasil</h1>
-          <p>Chromium berjalan di Vercel.</p>
+          <p>Chromium berhasil berjalan di Vercel.</p>
         </body>
       </html>
     `);
