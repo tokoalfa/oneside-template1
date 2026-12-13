@@ -477,12 +477,6 @@ a:focus-visible, button:focus-visible {
   opacity: 0.6;
 }
 
-.scroll-indicator__label {
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* -------------------- 10. LEAF-EDGE DIVIDER -------------------- */
 .leaf-edge {
   position: absolute;
