@@ -36,7 +36,7 @@ const config = {
   gallery: {
     pageNumber: "02",
     pageLabel: "Galeri",
-    title: "Beberapa Momen Kita",
+    title: "Foto-foto kamu nihh",
     subtitle: "Foto-foto yang punya cerita masing-masing.",
     photos: [
       { src: "assets/images/gambar1.jpeg", specimen: "01 — hari yang menyenangkan" },
