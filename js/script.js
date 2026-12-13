@@ -35,8 +35,7 @@ function renderBrand() {
   $("#journal-cover-title").textContent = config.brand.edition;
   $("#journal-cover-sub").textContent = config.brand.tagline;
   $("#footer-brand-name").textContent = config.brand.name;
-  $("#footer-brand-volume").textContent = `${config.brand.volume} — ${config.brand.edition}`;
-  document.title = `${config.brand.name} — ${config.brand.edition}`;
+  $("#footer-brand-volume").textContent = config.brand.volume;
 }
 
 function renderOpening() {
