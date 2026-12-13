@@ -86,10 +86,4 @@ music: {
   autoplay: false,
   loop: true
 },
-
-  /* ---------- FOOTER ---------- */
-  footer: {
-    text: "Dirangkai dengan",
-    subtext: "untuk seseorang yang istimewa",
-  },
-};
+}
