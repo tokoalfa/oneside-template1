@@ -122,11 +122,6 @@ function renderEnding() {
   $("#replay-label").textContent = e.replayLabel;
 }
 
-function renderFooter() {
-  $("#footer-text").textContent = config.footer.text;
-  $("#footer-subtext").textContent = config.footer.subtext;
-}
-
 /* ============================================================
    3. LOADING SCREEN
    ============================================================ */
@@ -637,7 +632,6 @@ function init() {
   renderLetter();
   renderCountdownLabels();
   renderEnding();
-  renderFooter();
 
   initLoadingScreen();
   openJournalSequence();
