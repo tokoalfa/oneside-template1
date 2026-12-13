@@ -455,28 +455,6 @@ a:focus-visible, button:focus-visible {
   background: rgba(245, 242, 233, 0.1);
 }
 
-.scroll-indicator {
-  position: absolute;
-  bottom: 55px;
-  left: auto;
-  right: clamp(28px, 8vw, 120px);
-  transform: none;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink-soft);
-}
-
-.scroll-indicator__stem {
-  width: 1px; height: 30px;
-  background: var(--sage-deep);
-  position: relative;
-  animation: stemGrow 2.5s ease-in-out infinite;
-  opacity: 0.6;
-}
-
 /* -------------------- 10. LEAF-EDGE DIVIDER -------------------- */
 .leaf-edge {
   position: absolute;
