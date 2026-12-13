@@ -1,89 +1,92 @@
+
 /* ==========================================================================
-   CONFIG.JS — Kertas & Kenangan · Vol. 02 "Bloom"
-   Satu-satunya file yang perlu diubah untuk membuat pesanan baru.
-   Jangan mengubah js/script.js atau index.html untuk kustomisasi konten.
+   CONFIG.JS — Untuk Hari Spesial
+   Ubah konten di file ini untuk menyesuaikan setiap pesanan.
    ========================================================================== */
 
 const config = {
 
-  /* ---------- IDENTITAS BRAND / SERI TEMPLATE ---------- */
+  /* ---------- IDENTITAS BRAND ---------- */
   brand: {
     name: "Untuk Hari Spesial",
     volume: "happy bday",
-    edition: "Bloom",
-    tagline: "jurnal bunga untuk cerita yang terus bertumbuh",
+    edition: "Hari Ini Tentang Kamu",
+    tagline: "A little page made just for you",
   },
 
-  /* ---------- OPENING (jurnal bunga yang terbuka) ---------- */
+  /* ---------- OPENING ---------- */
   opening: {
-    kicker: "sehelai halaman menanti untuk dibuka",
-    prompt: "Sentuh untuk membuka jurnal",
-    skipLabel: "Lewati animasi",
+    kicker: "ada sesuatu yang ingin aku tunjukkan",
+    prompt: "Buka halaman ini",
+    skipLabel: "Lewati",
   },
 
   /* ---------- HERO / HALAMAN 01 ---------- */
   hero: {
     pageNumber: "01",
-    pageLabel: "Taman Pembuka",
+    pageLabel: "Pembuka",
     title: "Happy Birthday",
-    titleAccent: "🌸",
+    titleAccent: "🌷",
     receiver: "Alfaiz Pramana",
-    subtitle: "Seperti bunga yang mekar perlahan, semoga harimu tumbuh penuh warna dan kehangatan.",
-    ctaLabel: "Baca Suratnya",
+    subtitle: "Semoga di umur yang baru ini, lebih banyak hal baik datang menghampirimu. Jangan lupa bahagia, ya.",
+    ctaLabel: "Ada surat untukmu",
   },
 
   /* ---------- GALLERY / HALAMAN 02 ---------- */
   gallery: {
     pageNumber: "02",
-    pageLabel: "Koleksi Album",
-    title: "Momen yang Disimpan",
-    subtitle: "setiap helai foto, seperti bunga yang diawetkan dengan hati-hati",
+    pageLabel: "Galeri",
+    title: "Beberapa Momen Kita",
+    subtitle: "Foto-foto yang punya cerita masing-masing.",
     photos: [
-      { src: "assets/images/gambar1.jpeg", specimen: "01 — selalu bahagia yaa" },
-      { src: "assets/images/gambar2.jpeg", specimen: "02 — sehat selalu kesayangan" },
-      { src: "assets/images/gambar3.jpeg", specimen: "03 — jangan pernah nyerah yaa" },
-      { src: "assets/images/gambar4.jpeg", specimen: "04 — panjang umur yaa sayang" },
+      { src: "assets/images/gambar1.jpeg", specimen: "01 — hari yang menyenangkan" },
+      { src: "assets/images/gambar2.jpeg", specimen: "02 — jangan lupa tersenyum" },
+      { src: "assets/images/gambar3.jpeg", specimen: "03 — satu lagi untuk dikenang" },
+      { src: "assets/images/gambar4.jpeg", specimen: "04 — favoritku sejauh ini" },
     ],
   },
 
   /* ---------- LOVE LETTER / HALAMAN 03 ---------- */
   letter: {
     pageNumber: "03",
-    pageLabel: "Halaman Diary",
-    title: "Untuk Kamu",
-    greeting: "Untuk kamu,",
-    body: `Ada begitu banyak hal yang ingin kutuliskan, tapi semuanya kembali pada satu hal sederhana: aku bersyukur kamu ada.
+    pageLabel: "Surat Kecil",
+    title: "Ada yang Ingin Kusampaikan",
+    greeting: "Hai, Alfa.",
+    body: `Selamat ulang tahun, ya.
 
-Seperti bunga yang butuh waktu untuk mekar, cerita kita juga tumbuh pelan-pelan — dan aku menikmati setiap fasenya bersamamu.
+Aku harap kamu selalu diberi kesehatan, dikelilingi orang-orang baik, dan punya cukup alasan untuk menikmati hari-harimu.
 
-Selamat ulang tahun, Alfa. Semoga hari ini seindah kebun bunga di pagi hari.`,
-    signature: "dengan sayang",
+Terima kasih sudah menjadi bagian dari banyak cerita. Semoga ke depannya masih ada banyak hal menyenangkan yang bisa kita lalui bersama.
+
+Nikmati hari ini. Kamu pantas mendapatkan hal-hal baik.`,
+    signature: "dari seseorang yang menyayangimu",
   },
 
   /* ---------- COUNTDOWN / HALAMAN 04 ---------- */
   countdown: {
     pageNumber: "04",
-    pageLabel: "Hari Spesial Berikutnya",
-    title: "Menghitung Hari",
-    subtitle: "seperti kuncup menanti waktu terbaiknya untuk mekar",
+    pageLabel: "Sampai Nanti",
+    title: "Menuju Hari Spesial Berikutnya",
+    subtitle: "Sampai kita merayakannya lagi.",
     target: "2027-07-21T00:00:00",
-    doneMessage: "Bunganya telah mekar hari ini 🌷",
+    doneMessage: "Hari yang ditunggu akhirnya tiba. Selamat ulang tahun! 🎂",
   },
 
   /* ---------- ENDING / HALAMAN 05 ---------- */
   ending: {
     pageNumber: "05",
-    pageLabel: "Penutup Jurnal",
-    quote: "Setiap bunga punya musimnya, dan aku senang bisa mekar bersamamu di musim ini.",
-    replayLabel: "Baca Ulang dari Awal",
+    pageLabel: "Sampai Jumpa",
+    quote: "Semoga tahun ini menjadi salah satu tahun terbaik dalam hidupmu.",
+    replayLabel: "Lihat Lagi dari Awal",
   },
 
   /* ---------- MUSIK LATAR ---------- */
-music: {
-  enabled: false,
-  src: "./assets/music/LANY - ILYSB.mp3",
-  volume: 0.5,
-  autoplay: false,
-  loop: true
-},
-}
+  music: {
+    enabled: false,
+    src: "./assets/music/LANY - ILYSB.mp3",
+    volume: 0.5,
+    autoplay: false,
+    loop: true,
+  },
+
+};
